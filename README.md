@@ -1,10 +1,10 @@
-<p align="center"><img src="icon/logo.png" width="96" alt="Afterglow logo"></p>
+<p align="center"><img src="docs/banner.jpg" alt="The quick menu in the corner of a game. Clip your favorite moments."></p>
 
 <h1 align="center">Afterglow</h1>
 
 <p align="center">A tiny clipping tool for Windows. It keeps your last minute ready, and one key saves it.</p>
 
-<p align="center"><b><a href="https://github.com/slyxlol/Afterglow/releases/latest/download/Afterglow.exe">Download Afterglow.exe</a></b></p>
+<p align="center"><b><a href="https://github.com/slyxlol/afterglow/releases/latest/download/Afterglow.exe">Download Afterglow.exe</a></b></p>
 
 <p align="center"><img src="docs/app.png" width="800" alt="The clips page of Afterglow"></p>
 
@@ -62,7 +62,7 @@ You can change every key on the *Keys* page.
 
 ## Install
 
-1. [Download Afterglow.exe](https://github.com/slyxlol/Afterglow/releases/latest/download/Afterglow.exe) and put it in a folder of its own, not in Program Files. It keeps its settings and clips there.
+1. [Download Afterglow.exe](https://github.com/slyxlol/afterglow/releases/latest/download/Afterglow.exe) and put it in a folder of its own, not in Program Files. It keeps its settings and clips there.
 2. Open it. It's on right away.
 
 Windows may say "Windows protected your PC", because the app is new and not signed. You can read all of the code here first, or [build it yourself](BUILDING.md).
@@ -71,7 +71,7 @@ To remove it, turn off *Start with Windows*, quit it and delete the folder.
 
 ## Updates
 
-When the code here changes, GitHub builds a new `Afterglow.exe` from it and posts it as a [release](https://github.com/slyxlol/Afterglow/releases). The download link above always gives you the newest one.
+When the code here changes, GitHub builds a new `Afterglow.exe` from it and posts it as a [release](https://github.com/slyxlol/afterglow/releases). The download link above always gives you the newest one.
 
 The app doesn't update itself. To update, quit it and put the new `Afterglow.exe` over the old one. Your settings and clips stay.
 
