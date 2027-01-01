@@ -81,6 +81,10 @@ The app doesn't update itself. To update, quit it and put the new `Afterglow.exe
 - It uses the video encoder of your graphics card.
 - The quick menu may not show in games that use exclusive fullscreen. Use borderless there.
 
+## Made by
+
+[slyxlol](https://github.com/slyxlol) and [Claude](https://claude.com/claude-code)
+
 ## License
 
 [MIT](LICENSE). See also the [third-party notices](THIRD-PARTY.md).
