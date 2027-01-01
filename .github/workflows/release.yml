@@ -1,0 +1,50 @@
+# Every time the code on main changes, this builds Afterglow.exe and posts it as a new release.
+# GitHub adds the source code to each release by itself.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "icon/**", ".cargo/**", "Cargo.toml", "Cargo.lock", ".github/workflows/release.yml"]
+  workflow_dispatch:
+
+permissions: {}
+
+# Two quick changes after each other: one release at a time.
+concurrency: release
+
+jobs:
+  release:
+    runs-on: windows-latest
+    permissions:
+      contents: write # to post the release
+    env:
+      CARGO_BUILD_TARGET: x86_64-pc-windows-msvc
+    steps:
+      # The shader is text inside the app, so the line ends must stay as they are.
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # 1.0 comes from Cargo.toml, the last number counts up with every release.
+      - name: Number this version
+        run: |
+          $main = (Select-String -Path Cargo.toml -Pattern '^version = "(\d+\.\d+)\.\d+"').Matches[0].Groups[1].Value
+          $version = "$main.$env:GITHUB_RUN_NUMBER"
+          foreach ($file in 'Cargo.toml', 'Cargo.lock') {
+            $text = [IO.File]::ReadAllText("$PWD/$file")
+            $text = [regex]::new('(name = "afterglow"\r?\nversion = ")[^"]+').Replace($text, "`${1}$version", 1)
+            [IO.File]::WriteAllText("$PWD/$file", $text)
+          }
+          "VERSION=$version" >> $env:GITHUB_ENV
+      - name: Build
+        run: |
+          rustup target add x86_64-pc-windows-msvc
+          $env:RUSTFLAGS = "-Ctarget-feature=+crt-static -Clink-arg=icon/app.res --remap-path-prefix=$HOME\.cargo=cargo --remap-path-prefix=$PWD=afterglow"
+          cargo build --release --locked
+          if ($LASTEXITCODE) { throw 'The build failed' }
+          Copy-Item target/x86_64-pc-windows-msvc/release/afterglow.exe Afterglow.exe
+      - name: Post the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$env:VERSION" Afterglow.exe --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "Afterglow $env:VERSION" --notes "Download **Afterglow.exe**, put it in a folder of its own and open it." --latest
